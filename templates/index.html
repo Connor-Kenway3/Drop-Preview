@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DROP_PREVIEW</title>
+  <link rel="stylesheet" href="../static/style.css" />
+  <link rel="icon" href="../static/favicon.ico" type="image/x-icon" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quantico:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <p id="airdrop_simulator">DROP_PREVIEW</p>
+      <p id="description">Check allocation before the claim site goes live</p>
+      <hr>
+      </hr>
+    </header>
+
+
+
+    <form id="allocationForm">
+      <div class="row">
+        <select id="project" name="project" required>
+          <option value="" selected hidden>Select Project</option>
+          <option value="ten">Ten Protocol</option>
+          <option value="rayls">Rayls</option>
+          <option value="talus">Talus</option>
+          <option value="sentient">Sentient</option>
+          <option value="cysic_fb0ba26c">Cysic</option>
+          <option value="theoriq">Theoriq</option>
+        </select>
+        <button type="button" id="checkContracts">CHECK CONTRACTS</button>
+      </div>
+
+      <input type="text" id="address" name="address" placeholder="Enter address" required />
+      <button type="submit" id="submitbutton"><span>CHECK ALLOCATION</span></button>
+    </form>
+
+    <!-- Contracts Modal -->
+<div id="contractsModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <p id="contractsText">Loading...</p>
+  </div>
+</div>
+
+
+
+    <div id="result" class="result">
+      <p id="allocation_text">YOUR ALLOCATION</p>
+      <div id="allo" class="allocation-box">
+        <div id="finalAllocation" class="big-number">0.00</div>
+      </div>
+    </div>
+    <footer>
+      <p>
+        Made by
+        <a href="https://twitter.com/connor_kenway3" target="_blank" rel="noopener noreferrer">
+          @connor_kenway3
+        </a>
+      </p>
+    </footer>
+
+
+    <script src="/static/script.js"></script>
+</body>
+
+</html>
