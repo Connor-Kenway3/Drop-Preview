@@ -21,6 +21,17 @@ with open(RPCS_FILE, "r") as f:
     RPC_DATA = json.load(f)
 
 
+# Projects whose Clique appId is not just their name.
+# The frontend sends the project name; the backend swaps in the real appId.
+PROJECT_APP_IDS = {
+    "Genlayer": "7dba0b23",
+}
+
+
+def resolve_app_id(project: str) -> str:
+    return PROJECT_APP_IDS.get(project, project)
+
+
 def get_chain_name(chain_id: int):
     for chain in RPC_DATA:
         if chain.get("chainId") == chain_id:
@@ -30,13 +41,12 @@ def get_chain_name(chain_id: int):
 @app.get("/")
 async def homepage(request: Request):
     print('rendered')
-    return templates.TemplateResponse("index.html", {"request": request})
+    return templates.TemplateResponse(request, "index.html")
 
 @app.post("/allocation")
 async def check_allocation(request: Request, address: str = Form(...), project: str = Form(...)):
     print(address, project)
-    if project = "Genlayer":
-        project = "7dba0b23"
+    project = resolve_app_id(project)
     url = f"https://acs-v4.clique.tech/allocations"
     payload = {"address": address, "appId": project}
     headers = {"Content-Type": "application/json"}
@@ -64,7 +74,7 @@ async def check_allocation(request: Request, address: str = Form(...), project: 
 @app.post("/contracts")
 async def check_contract(request: Request):
     body = await request.json()
-    project = body.get("project")
+    project = resolve_app_id(body.get("project"))
     print(project)
     url = f"https://acs-v4.clique.tech/deployment"
     payload = {"name": 'Distributor', "appId": project}
