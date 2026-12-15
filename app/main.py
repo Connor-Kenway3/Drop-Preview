@@ -35,6 +35,8 @@ async def homepage(request: Request):
 @app.post("/allocation")
 async def check_allocation(request: Request, address: str = Form(...), project: str = Form(...)):
     print(address, project)
+    if project = "Genlayer":
+        project = "7dba0b23"
     url = f"https://acs-v4.clique.tech/allocations"
     payload = {"address": address, "appId": project}
     headers = {"Content-Type": "application/json"}
